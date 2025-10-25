@@ -1,0 +1,25 @@
+def selection_sort(arr):
+    """
+    يقوم بفرز قائمة (مصفوفة) باستخدام خوارزمية الفرز بالاختيار (Selection Sort).
+    """
+    n = len(arr)
+    
+    # المرور على جميع عناصر القائمة
+    for i in range(n):
+        # البحث عن أصغر عنصر في الجزء غير المفرز (يبدأ من arr[i])
+        min_idx = i
+        for j in range(i + 1, n):
+            if arr[j] < arr[min_idx]:
+                min_idx = j
+                
+        # تبديل أصغر عنصر تم إيجاده مع العنصر الحالي في الموضع i
+        # هذا يضع أصغر عنصر في موقعه الصحيح في الجزء المفرز
+        arr[i], arr[min_idx] = arr[min_idx], arr[i]
+        
+    return arr
+
+# مثال على الاستخدام
+my_list = [64, 25, 12, 22, 11]
+sorted_list = selection_sort(my_list)
+print(f"القائمة بعد الفرز: {sorted_list}")
+# الناتج: القائمة بعد الفرز: [11, 12, 22, 25, 64]
