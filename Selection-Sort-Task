@@ -1,0 +1,20 @@
+# Islam Khaled Fouad
+# Section 2
+
+def selectionsort(array):
+
+    for i in range(len(array)):
+        m = i
+
+        for j in range(i + 1, len(array)):
+            if array[j] < array[m]:
+                m = j
+
+        array[i], array[m] = array[m], array[i]
+    return array
+
+
+nums = [16, 13, 5, 11, 7, 18, 3]
+print(nums)
+sorted_nums = selectionsort(nums)
+print(sorted_nums)
